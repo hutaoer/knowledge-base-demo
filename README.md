@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 知识库 MVP
 
-## Getting Started
+基于 **Next.js + LangChain.js + Milvus + 通义千问（百炼）** 的 RAG 知识库演示项目，支持文档上传、向量检索、重排序与流式问答。
 
-First, run the development server:
+详细说明见 [docs/guide.md](./docs/guide.md)。
+
+## 功能
+
+- 文档解析：PDF / TXT / Markdown
+- 向量检索：通义 `text-embedding-v4` + Milvus
+- 重排序：DashScope `gte-rerank-v2`
+- 精准问答：通义 `qwen-plus` 流式输出 + 引用来源
+- 文档管理：列表展示、删除
+
+## 快速开始
+
+### 1. 安装依赖
+
+```bash
+npm install
+```
+
+### 2. 配置环境变量
+
+```bash
+cp .env.example .env.local
+```
+
+在 `.env.local` 中填入 `DASHSCOPE_API_KEY`（[百炼控制台](https://bailian.console.aliyun.com/) 获取）。
+
+### 3. 启动 Milvus
+
+```bash
+docker compose up -d
+```
+
+### 4. 启动应用
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+浏览器访问 http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> 若 3000 端口被占用，可使用 `PORT=3001 npm run dev`。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 技术栈
 
-## Learn More
+| 层级 | 技术 |
+|------|------|
+| 前端 | Next.js 16、React 19、Tailwind CSS |
+| RAG | LangChain.js |
+| 向量库 | Milvus 2.4（Docker Compose） |
+| 模型 | 通义 Embedding / Chat / Rerank（DashScope API） |
 
-To learn more about Next.js, take a look at the following resources:
+## 项目结构
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+├── app/                 # 页面与 API 路由
+├── components/          # 上传、文档列表、聊天 UI
+└── lib/
+    ├── langchain/       # 入库、检索、重排、问答
+    ├── milvus/          # 向量库操作
+    └── parsers/         # 文档解析
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 常用命令
 
-## Deploy on Vercel
+```bash
+npm run dev      # 开发模式
+npm run build    # 生产构建
+npm run start    # 生产启动
+npm run lint     # 代码检查
+docker compose up -d    # 启动 Milvus
+docker compose down       # 停止 Milvus
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 文档
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [使用说明与架构文档](./docs/guide.md)
+- [产品需求（PRD）](./docs/prd.md)
